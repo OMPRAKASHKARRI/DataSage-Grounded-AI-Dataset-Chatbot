@@ -80,7 +80,8 @@ The diagram represents the logical pipeline; optional verification and bounded r
 
 ### 1. Chatbot Interface
 
-![DataSage home page](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\Homepage.png)
+![DataSage home page](<img width="1920" height="1080" alt="Homepage" src="https://github.com/user-attachments/assets/e92d776e-75fc-49c1-a083-bdc45dd70a86" />
+)
 
 ### 2. Grounded Answer with Source Citations
 
