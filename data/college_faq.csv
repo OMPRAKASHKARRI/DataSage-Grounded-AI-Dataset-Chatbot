@@ -1,0 +1,113 @@
+id,category,question,answer,source_url
+G001,Admissions,What is the admission process for B.Tech?,"Admission to B.Tech is based on the GIT Entrance Test (GITET) score or a valid national-level engineering entrance score. Applicants apply online, upload documents, attend counselling and pay the seat confirmation fee.",synthetic://greenfield-handbook/admissions
+G002,Admissions,When do admissions open and close?,Online applications open on 1 February each year and close on 30 June.,synthetic://greenfield-handbook/admissions
+G003,Admissions,What documents are required for admission?,"Applicants need 10th and 12th mark sheets, the entrance score card, a transfer certificate, passport-size photographs, an ID proof and a category certificate where applicable.",synthetic://greenfield-handbook/admissions
+G004,Admissions,What is the application fee?,"The application fee is INR 1,000 for B.Tech and INR 1,200 for M.Tech and MCA.",synthetic://greenfield-handbook/admissions
+G005,Admissions,How can I apply online?,"Create an account on the GIT admissions portal, fill in the application form, upload scanned documents and pay the application fee online.",synthetic://greenfield-handbook/admissions
+G006,Admissions,Is there a management quota?,Yes. 15 percent of B.Tech seats are filled under the management quota on the basis of merit.,synthetic://greenfield-handbook/admissions
+G007,Admissions,What is the seat confirmation fee?,"A seat confirmation fee of INR 25,000 is payable after counselling and is adjusted against the first-year tuition fee.",synthetic://greenfield-handbook/admissions
+G008,Admissions,Can I withdraw my admission and get a refund?,"Withdrawals made before 15 July receive a refund of the tuition fee paid minus a processing charge of INR 5,000. No refund is given after 15 July.",synthetic://greenfield-handbook/admissions
+G009,Admissions,How many seats are available in B.Tech Computer Science?,The B.Tech Computer Science and Engineering program has 180 seats.,synthetic://greenfield-handbook/admissions
+G010,Eligibility,What is the eligibility for B.Tech?,"Candidates must have passed 12th standard with Physics, Mathematics and one of Chemistry, Computer Science or Biology, with at least 60 percent aggregate marks.",synthetic://greenfield-handbook/eligibility
+G011,Eligibility,What is the eligibility for M.Tech?,Candidates need a B.E. or B.Tech degree in a relevant discipline with at least 55 percent marks and a valid GATE score or GITET-PG score.,synthetic://greenfield-handbook/eligibility
+G012,Eligibility,What is the eligibility for MCA?,Candidates need a bachelor's degree with at least 50 percent marks and Mathematics studied at 10+2 or graduation level.,synthetic://greenfield-handbook/eligibility
+G013,Eligibility,Is lateral entry available?,Yes. Diploma holders with at least 60 percent marks can join the B.Tech second year through lateral entry.,synthetic://greenfield-handbook/eligibility
+G014,Eligibility,Is there an upper age limit for admission?,There is no upper age limit for any program at GIT.,synthetic://greenfield-handbook/eligibility
+G015,Eligibility,Can students with a gap year apply?,Students with up to two gap years after 12th standard are eligible if they meet all other criteria.,synthetic://greenfield-handbook/eligibility
+G016,Eligibility,Is there any relaxation in minimum marks for reserved categories?,Candidates from reserved categories receive a 5 percent relaxation in the minimum aggregate marks.,synthetic://greenfield-handbook/eligibility
+G017,Eligibility,Are NRI students eligible for admission?,"NRI candidates with equivalent qualifications can apply under the NRI quota, which is 5 percent of the seats in each program.",synthetic://greenfield-handbook/eligibility
+G018,Academic Programs,Which programs does GIT offer?,"GIT offers B.Tech in Computer Science and Engineering, Artificial Intelligence and Data Science, Electronics and Communication, Electrical and Electronics, Mechanical and Civil Engineering; M.Tech in Computer Science and in VLSI Design; and MCA.",synthetic://greenfield-handbook/academic-programs
+G019,Academic Programs,What is the duration of the B.Tech program?,"The B.Tech program is four years long, divided into eight semesters.",synthetic://greenfield-handbook/academic-programs
+G020,Academic Programs,What is the duration of the M.Tech and MCA programs?,"Both the M.Tech and the MCA programs are two years long, divided into four semesters.",synthetic://greenfield-handbook/academic-programs
+G021,Academic Programs,What electives are offered in B.Tech Computer Science?,"From the fifth semester, B.Tech Computer Science students can choose electives in cybersecurity, cloud computing and data science.",synthetic://greenfield-handbook/academic-programs
+G022,Academic Programs,What is the medium of instruction?,The medium of instruction for all programs is English.,synthetic://greenfield-handbook/academic-programs
+G023,Academic Programs,How many credits are required to complete B.Tech?,B.Tech students must earn 160 credits to graduate.,synthetic://greenfield-handbook/academic-programs
+G024,Academic Programs,Is an internship mandatory?,Yes. Every B.Tech student must complete an 8-week internship after the sixth semester.,synthetic://greenfield-handbook/academic-programs
+G025,Academic Programs,Can students take a minor?,Students can opt for a minor in Data Analytics or Entrepreneurship from the fourth semester.,synthetic://greenfield-handbook/academic-programs
+G026,Academic Programs,Does GIT offer PhD programs?,GIT offers PhD programs in Computer Science and in Electronics.,synthetic://greenfield-handbook/academic-programs
+G027,Academic Programs,What is the academic calendar?,There are two semesters each year. The odd semester runs from August to December and the even semester from January to May.,synthetic://greenfield-handbook/academic-programs
+G028,Fees,What is the B.Tech tuition fee?,"The B.Tech tuition fee is INR 1,40,000 per year.",synthetic://greenfield-handbook/fees
+G029,Fees,What is the M.Tech tuition fee?,"The M.Tech tuition fee is INR 90,000 per year.",synthetic://greenfield-handbook/fees
+G030,Fees,What is the MCA tuition fee?,"The MCA tuition fee is INR 75,000 per year.",synthetic://greenfield-handbook/fees
+G031,Fees,What other fees apply besides tuition?,"Students also pay an examination fee of INR 2,000 per semester and a one-time development fee of INR 10,000.",synthetic://greenfield-handbook/fees
+G032,Fees,How are fees paid?,"Fees are paid in two installments per year, due on 1 August and 1 January, through the online student portal.",synthetic://greenfield-handbook/fees
+G033,Fees,Is there a late fee for fee payments?,"A late fee of INR 100 per day applies, up to a maximum of INR 3,000.",synthetic://greenfield-handbook/fees
+G034,Fees,Is there a caution deposit?,"A refundable caution deposit of INR 10,000 is collected at the time of admission.",synthetic://greenfield-handbook/fees
+G035,Fees,Which payment modes are accepted?,"The portal accepts UPI, net banking, debit cards and credit cards. Demand drafts are accepted at the accounts office.",synthetic://greenfield-handbook/fees
+G036,Scholarships,What merit scholarships are available?,Students ranked 1 to 10 in the GIT Entrance Test receive a 100 percent first-year tuition waiver. Ranks 11 to 50 receive a 50 percent waiver.,synthetic://greenfield-handbook/scholarships
+G037,Scholarships,How do I keep a merit scholarship in later years?,A merit scholarship continues in the next year only if the student maintains a CGPA of at least 8.5.,synthetic://greenfield-handbook/scholarships
+G038,Scholarships,Is there a sports scholarship?,State-level and national-level sports players receive a 25 percent tuition waiver.,synthetic://greenfield-handbook/scholarships
+G039,Scholarships,Is there need-based financial aid?,"Students whose family annual income is below INR 3,00,000 can apply for a 30 percent tuition concession.",synthetic://greenfield-handbook/scholarships
+G040,Scholarships,Are there scholarships for women students?,"Women students in Mechanical, Civil and Electrical Engineering receive a scholarship of INR 15,000 per year.",synthetic://greenfield-handbook/scholarships
+G041,Scholarships,Does GIT help with government scholarships?,The Scholarship Cell guides students in applying for state and central government scholarships.,synthetic://greenfield-handbook/scholarships
+G042,Scholarships,What is the deadline for scholarship applications?,Scholarship applications must be submitted on the student portal by 31 August.,synthetic://greenfield-handbook/scholarships
+G043,Hostel,Are hostel facilities available?,"Yes. GIT has separate on-campus hostels for boys and girls with a capacity of 1,200 boys and 800 girls.",synthetic://greenfield-handbook/hostel
+G044,Hostel,What is the hostel fee?,"The hostel fee is INR 80,000 per year for a double-sharing room and INR 1,10,000 per year for a single room, including mess charges.",synthetic://greenfield-handbook/hostel
+G045,Hostel,What facilities do hostels provide?,"Hostels provide Wi-Fi, laundry service, 24x7 power backup, a common room, a study room and a gym.",synthetic://greenfield-handbook/hostel
+G046,Hostel,What are the hostel curfew timings?,The girls' hostel curfew is 8:30 PM and the boys' hostel curfew is 9:30 PM.,synthetic://greenfield-handbook/hostel
+G047,Hostel,How are hostel rooms allotted?,"Rooms are allotted on a first-come, first-served basis after seat confirmation. First-year students are guaranteed accommodation.",synthetic://greenfield-handbook/hostel
+G048,Hostel,Are visitors allowed in the hostel?,Visitors may meet residents in the visitor lounge between 4 PM and 6 PM on weekends. Visitors are not allowed in rooms.,synthetic://greenfield-handbook/hostel
+G049,Hostel,How is hostel security managed?,"Hostels have CCTV cameras, biometric entry and wardens on duty round the clock.",synthetic://greenfield-handbook/hostel
+G050,Hostel,What kind of food does the hostel mess serve?,"The mess serves vegetarian and non-vegetarian meals, with breakfast, lunch, evening snacks and dinner.",synthetic://greenfield-handbook/hostel
+G051,Hostel,Is there a separate hostel deposit?,"A refundable hostel deposit of INR 5,000 is collected when a room is allotted.",synthetic://greenfield-handbook/hostel
+G052,Placements,What was the placement percentage in 2025?,"In 2025, 88 percent of eligible students were placed.",synthetic://greenfield-handbook/placements
+G053,Placements,What were the highest and average packages in 2025?,In 2025 the highest package was 42 LPA and the average package was 6.8 LPA.,synthetic://greenfield-handbook/placements
+G054,Placements,How many companies visited the campus in 2025?,A total of 140 companies visited the campus for recruitment in 2025.,synthetic://greenfield-handbook/placements
+G055,Placements,What kind of companies recruit from GIT?,"Recruiters include product companies, IT services firms, core engineering companies and startups.",synthetic://greenfield-handbook/placements
+G056,Placements,What training does the placement cell provide?,"The Training and Placement Cell conducts aptitude training, coding practice, communication workshops and mock interviews starting from the sixth semester.",synthetic://greenfield-handbook/placements
+G057,Placements,Who is eligible to sit for campus placements?,Students must have a CGPA of at least 6.0 and no active backlogs to sit for placements.,synthetic://greenfield-handbook/placements
+G058,Placements,Do internships lead to job offers?,Yes. Several companies offer pre-placement offers to students based on internship performance.,synthetic://greenfield-handbook/placements
+G059,Placements,How many students chose higher studies in 2025?,"In 2025, 9 percent of graduating students chose higher studies.",synthetic://greenfield-handbook/placements
+G060,Library,What are the library timings?,The library is open from 8:30 AM to 9:00 PM Monday to Saturday and from 10:00 AM to 4:00 PM on Sundays. During exams it stays open until midnight.,synthetic://greenfield-handbook/library
+G061,Library,How large is the library collection?,"The library has about 65,000 books and subscribes to 120 journals.",synthetic://greenfield-handbook/library
+G062,Library,Is there a digital library?,"Yes. The digital library offers e-books and e-journals, accessible on campus and from home through a VPN.",synthetic://greenfield-handbook/library
+G063,Library,How many books can I borrow?,B.Tech students can borrow 4 books for 14 days. M.Tech and MCA students can borrow 6 books for 21 days.,synthetic://greenfield-handbook/library
+G064,Library,What is the library fine for late returns?,The overdue fine is INR 2 per day per book.,synthetic://greenfield-handbook/library
+G065,Library,How many students can the reading hall seat?,The reading hall seats 400 students.,synthetic://greenfield-handbook/library
+G066,Library,Do I need a separate library membership?,No. Library membership is activated automatically with the student ID card.,synthetic://greenfield-handbook/library
+G067,Library,Are printing and photocopying available in the library?,Yes. Printing and photocopying cost INR 1 per page.,synthetic://greenfield-handbook/library
+G068,Transportation,Does GIT provide bus transport?,Yes. GIT runs 25 buses that cover major city routes.,synthetic://greenfield-handbook/transportation
+G069,Transportation,What is the bus fee?,"The bus fee is INR 25,000 per year for routes within 20 km of the campus and INR 32,000 per year for routes beyond 20 km.",synthetic://greenfield-handbook/transportation
+G070,Transportation,What are the bus timings?,Morning buses reach the campus by 8:15 AM. Return buses leave at 4:30 PM and 5:30 PM.,synthetic://greenfield-handbook/transportation
+G071,Transportation,How do I register for the college bus?,Register through the transport section of the student portal before 15 July.,synthetic://greenfield-handbook/transportation
+G072,Transportation,How far is the nearest railway station?,The nearest railway station is 12 km from the campus. Shuttle buses run from the station at 7:30 AM and 8:00 AM.,synthetic://greenfield-handbook/transportation
+G073,Transportation,Is parking available on campus?,Two-wheeler and four-wheeler parking is available. Students must register the vehicle at the security office to get a free parking permit.,synthetic://greenfield-handbook/transportation
+G074,Transportation,Can I track the college bus?,Yes. Buses are GPS-tracked and live locations are visible in the GIT mobile app.,synthetic://greenfield-handbook/transportation
+G075,Laboratories,How many laboratories are there on campus?,GIT has 42 laboratories across all departments.,synthetic://greenfield-handbook/laboratories
+G076,Laboratories,What computing facilities does the Computer Science department have?,The department has 6 computer labs with 480 desktop systems.,synthetic://greenfield-handbook/laboratories
+G077,Laboratories,Is there an AI laboratory?,Yes. The AI and Data Science department has a dedicated lab with 8 GPU workstations.,synthetic://greenfield-handbook/laboratories
+G078,Laboratories,What labs does the Electronics department have?,"The Electronics and Communication department has a VLSI lab, an embedded systems lab and a communication systems lab.",synthetic://greenfield-handbook/laboratories
+G079,Laboratories,What facilities does the Mechanical department offer?,"The Mechanical department has CNC machines, a 3D printing lab and a thermal engineering lab.",synthetic://greenfield-handbook/laboratories
+G080,Laboratories,What are the lab timings?,Labs run from 9:00 AM to 5:00 PM. Open labs for project work stay open until 8:00 PM.,synthetic://greenfield-handbook/laboratories
+G081,Laboratories,Are there lab safety rules?,Students must complete a safety briefing and wear lab coats in workshop and chemistry labs.,synthetic://greenfield-handbook/laboratories
+G082,Campus Infrastructure,How large is the campus?,The GIT campus spreads over 120 acres.,synthetic://greenfield-handbook/campus-infrastructure
+G083,Campus Infrastructure,Is Wi-Fi available on campus?,Yes. The entire campus has Wi-Fi supported by a 1 Gbps backbone.,synthetic://greenfield-handbook/campus-infrastructure
+G084,Campus Infrastructure,What sports facilities are available?,"The campus has a cricket ground, a football field, basketball and volleyball courts, an indoor stadium for badminton and table tennis, and a gym.",synthetic://greenfield-handbook/campus-infrastructure
+G085,Campus Infrastructure,What food options are on campus?,The campus has a central cafeteria and two food courts.,synthetic://greenfield-handbook/campus-infrastructure
+G086,Campus Infrastructure,Is there a medical facility on campus?,The campus health centre has a doctor on duty and an ambulance for emergencies.,synthetic://greenfield-handbook/campus-infrastructure
+G087,Campus Infrastructure,Is there an auditorium?,"Yes. The main auditorium has 1,200 seats and is used for events and guest lectures.",synthetic://greenfield-handbook/campus-infrastructure
+G088,Campus Infrastructure,Are banking services available on campus?,The campus has a bank branch and an ATM.,synthetic://greenfield-handbook/campus-infrastructure
+G089,Campus Infrastructure,What student clubs are there?,"There are more than 30 student clubs, including coding, robotics, cultural and literary clubs.",synthetic://greenfield-handbook/campus-infrastructure
+G090,Examinations,What is the exam evaluation pattern?,Each course is assessed through continuous internal assessment worth 40 percent and an end-semester examination worth 60 percent.,synthetic://greenfield-handbook/examinations
+G091,Examinations,What are the passing criteria?,A student must score at least 40 percent in the end-semester examination and 50 percent overall in each course.,synthetic://greenfield-handbook/examinations
+G092,Examinations,What is the minimum attendance required?,Students need at least 75 percent attendance to appear for end-semester examinations.,synthetic://greenfield-handbook/examinations
+G093,Examinations,What grading system does GIT use?,GIT uses a 10-point CGPA grading scale.,synthetic://greenfield-handbook/examinations
+G094,Examinations,How can I apply for revaluation?,Apply on the student portal within 7 days of the result declaration. The fee is INR 500 per paper.,synthetic://greenfield-handbook/examinations
+G095,Examinations,When are supplementary exams held?,Supplementary examinations are held in June and December.,synthetic://greenfield-handbook/examinations
+G096,Examinations,What happens if a student uses unfair means in an exam?,Use of unfair means leads to cancellation of that exam and disciplinary action.,synthetic://greenfield-handbook/examinations
+G097,Examinations,When are results published?,Results are published on the student portal within 30 days after the last exam.,synthetic://greenfield-handbook/examinations
+G098,Examinations,When can I download the hall ticket?,Hall tickets can be downloaded from the student portal 5 days before the exams begin.,synthetic://greenfield-handbook/examinations
+G099,Student Services,Is there a counselling service?,Yes. The Counselling Centre offers free and confidential counselling to all students.,synthetic://greenfield-handbook/student-services
+G100,Student Services,How do I raise a grievance?,Submit a grievance through the online grievance portal. Grievances are resolved within 7 working days.,synthetic://greenfield-handbook/student-services
+G101,Student Services,What is GIT's anti-ragging policy?,GIT follows a strict zero-tolerance anti-ragging policy and runs a 24x7 anti-ragging helpline.,synthetic://greenfield-handbook/student-services
+G102,Student Services,How do I get a bonafide certificate?,Apply on the student portal. The certificate costs INR 50 and is issued within 3 working days.,synthetic://greenfield-handbook/student-services
+G103,Student Services,How do I get a replacement ID card?,A replacement ID card costs INR 300 and is issued at the student services desk.,synthetic://greenfield-handbook/student-services
+G104,Student Services,Is the campus accessible for students with disabilities?,"The campus is wheelchair accessible, with ramps and lifts in all academic blocks.",synthetic://greenfield-handbook/student-services
+G105,Student Services,Does GIT have an incubation centre?,The Entrepreneurship Cell runs an incubation centre that supports student startups with mentoring and workspace.,synthetic://greenfield-handbook/student-services
+G106,Student Services,Is there an alumni association?,Yes. The GIT Alumni Association organises mentoring sessions and networking events.,synthetic://greenfield-handbook/student-services
+G107,Contact Information,How do I contact the admissions office?,Email admissions@greenfield-example.edu or call +91-90000-00001.,synthetic://greenfield-handbook/contact-information
+G108,Contact Information,What are the office working hours?,Offices are open from 9:30 AM to 5:00 PM Monday to Friday and from 9:30 AM to 1:00 PM on Saturdays.,synthetic://greenfield-handbook/contact-information
+G109,Contact Information,How do I contact the placement cell?,Email placements@greenfield-example.edu.,synthetic://greenfield-handbook/contact-information
+G110,Contact Information,How do I contact the hostel office?,Email hostel@greenfield-example.edu or call +91-90000-00003.,synthetic://greenfield-handbook/contact-information
+G111,Contact Information,How do I contact the accounts office?,Email accounts@greenfield-example.edu for fee-related queries.,synthetic://greenfield-handbook/contact-information
+G112,Contact Information,What is the college website?,The website is www.greenfield-example.edu.,synthetic://greenfield-handbook/contact-information

@@ -1,0 +1,50 @@
+[
+  {
+    "doc_id": "S1",
+    "topic": "Policy",
+    "title": "Late submission",
+    "content": "Assignments submitted after the deadline lose 10 percent of marks per day, up to 3 days."
+  },
+  {
+    "doc_id": "S2",
+    "topic": "Policy",
+    "title": "Laptop use",
+    "content": "Laptops may be used in class only for note-taking and course activities."
+  },
+  {
+    "doc_id": "S3",
+    "topic": "Club",
+    "title": "Robotics Club",
+    "content": "The Robotics Club meets every Wednesday at 5 PM in Lab 3 and builds line-following and drone projects."
+  },
+  {
+    "doc_id": "S4",
+    "topic": "Club",
+    "title": "Literary Club",
+    "content": "The Literary Club hosts a monthly open-mic night in the auditorium foyer."
+  },
+  {
+    "doc_id": "S5",
+    "topic": "Event",
+    "title": "Tech Fest",
+    "content": "The annual tech fest runs for three days in February and includes hackathons and workshops."
+  },
+  {
+    "doc_id": "S6",
+    "topic": "Event",
+    "title": "Orientation",
+    "content": "Orientation for new students is held during the first week of August."
+  },
+  {
+    "doc_id": "S7",
+    "topic": "Facility",
+    "title": "Maker Space",
+    "content": "The maker space has 3D printers and soldering stations, open 10 AM to 6 PM on weekdays."
+  },
+  {
+    "doc_id": "S8",
+    "topic": "Facility",
+    "title": "Quiet Room",
+    "content": "The quiet room on the second floor of the library is reserved for silent study."
+  }
+]

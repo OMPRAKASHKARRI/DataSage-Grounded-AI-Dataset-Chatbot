@@ -1,0 +1,13 @@
+# Python 3.11 recommended. Versions are lower bounds verified in a Python 3.12 sandbox
+# (faiss-cpu 1.16, groq 1.7, streamlit 1.68, pydantic 2.14, pandas 3.0, pytest 9.2, numpy 2.5).
+# sentence-transformers / torch could NOT be installed or run in the build sandbox
+# (huggingface.co was unreachable) - verify them locally, see README "Known limitations".
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+groq>=0.13
+python-dotenv>=1.0
+pydantic>=2.7
+pytest>=8.0

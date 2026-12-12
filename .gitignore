@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated indexes and uploaded datasets
+storage/*
+!storage/.gitkeep
+uploads/
+
+# Evaluation results
+evaluation/results/*
+!evaluation/results/.gitkeep
+!evaluation/results/latest.json
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+*.log
