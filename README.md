@@ -1,150 +1,366 @@
+<div align="center">
+
 # DataSage — Grounded AI Dataset Chatbot
-*Ask your data. Get evidence-backed answers.*
 
-A Retrieval-Augmented Generation (RAG) chatbot that answers **only** from a supplied CSV/JSON dataset, cites the records it used,
-and otherwise replies exactly: **"I could not find this information in the provided dataset."**
 
-Built for the SimplyFI Softech India Pvt. Ltd. assignment. Pure Python (no LangChain): every step is visible and explainable.
+[Source Code](https://github.com/OMPRAKASHKARRI/DataSage-Grounded-AI-Dataset-Chatbot) · [Getting Started](#getting-started) · [Evaluation](#evaluation-results)
 
-> ⚠️ **Honest status:** see [Known limitations](#known-limitations) and `docs/assignment_checklist.md`.
-> The default dataset is **synthetic**, live Groq evaluation and screenshots are **pending**, and the real MiniLM model could not be
-> downloaded in the build sandbox, so those parts need your local verification.
+**Live demo:** Streamlit deployment pending.
+<!-- Replace the line above with the verified Streamlit application URL after deployment. -->
 
-## Features
-- CSV/JSON loading (UTF-8/BOM), validation, whitespace cleanup, duplicate/missing removal, generated IDs, column mapping
-- Records → searchable documents, tokenizer-aware chunking with overlap for long text
-- `sentence-transformers/all-MiniLM-L6-v2` embeddings (CPU, normalised) → FAISS `IndexFlatIP` (cosine similarity)
-- Fingerprinted, persistent index (rebuilds when data/model/chunking changes; datasets never share an index)
-- Groq LLM (model set by `GROQ_MODEL`), bounded retries, clear error mapping
-- 5-layer grounding: threshold → sufficiency → strict prompt → structured validation → entailment check
-- Streamlit UI: chat, sources with similarity scores, cited-vs-retrieved split, dataset upload with column mapping,
-  Dataset Explorer, Evaluation page
-- 66 offline unit tests + evaluation harness (30 questions) + live-evaluation mode
+</div>
 
-## Tech stack
-Python 3.11 · Streamlit · Pandas · Sentence-Transformers (all-MiniLM-L6-v2) · FAISS-CPU · Groq SDK · python-dotenv · Pydantic · Pytest
+## Overview
 
-## Architecture
+DataSage is a Retrieval-Augmented Generation (RAG) application that enables users to ask natural-language questions about structured CSV and JSON datasets. Instead of relying on an LLM's general knowledge, the application retrieves relevant dataset records and uses them as evidence for answer generation.
+
+The system combines semantic embeddings, FAISS similarity search, Groq-powered generation, source citations and grounding checks. When the available evidence does not support an answer, DataSage is designed to refuse rather than invent information.
+
+## Key Features
+
+- **Dataset-grounded chat:** Answers questions using retrieved dataset content.
+- **Semantic retrieval:** Understands paraphrased questions using Sentence Transformers embeddings and FAISS.
+- **Source transparency:** Displays supporting records, citations and similarity scores.
+- **Grounding safeguards:** Validates citations, evidence excerpts and numerical claims; supports an additional LLM verification step.
+- **Partial answers:** Answers supported parts of multi-part questions and acknowledges missing information.
+- **Custom datasets:** Supports CSV and JSON uploads, column mapping, validation and previews.
+- **Dataset library:** Saves uploaded datasets locally and supports switching between datasets.
+- **Dataset Explorer:** Inspect records and dataset statistics.
+- **Evaluation dashboard:** Review retrieval performance, answer checks, refusals and response latency.
+- **Error handling:** Distinguishes API errors and rate limits from unsupported questions.
+
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Language | Python 3.11 |
+| User interface | Streamlit |
+| Data processing | Pandas |
+| Embeddings | Sentence Transformers — `all-MiniLM-L6-v2` |
+| Vector search | FAISS |
+| Answer generation | Groq LLM API |
+| Storage | Local dataset files and persisted vector indexes |
+| Configuration | Environment variables / python-dotenv |
+| Testing | Pytest |
+| Deployment target | Streamlit Community Cloud |
+
+## System Architecture
+
 ```mermaid
-flowchart LR
-  A[CSV/JSON] --> B[Load + clean] --> C[Documents/chunks] --> D[MiniLM embeddings] --> E[(FAISS index on disk)]
-  Q[Question] --> QE[Query embedding] --> S[Top-k search in FAISS] --> T{Above threshold?}
-  E -.-> S
-  T -- no --> FB[Exact fallback, no LLM call]
-  T -- yes --> P[Strict grounded prompt] --> L[Groq LLM] --> G[Validate citations, evidence, numbers] --> V[Entailment check] --> R[Answer + sources]
-  G -- invalid after 1 repair --> FB
-```
-More detail: `docs/architecture.md`.
-
-## Dataset provenance
-`data/college_faq.csv` = **112 synthetic records about a fictional college** (Greenfield Institute of Technology). It is *not* a public
-dataset. See `data/README.md` for why, candidate public datasets to swap in, and the exact replacement steps.
-
-## Project structure
-```
-app.py                  Streamlit chat page          src/   core modules (see docs/architecture.md)
-pages/                  Dataset Explorer, Evaluation scripts/ build_index.py, evaluate.py, capture_screenshots.py
-data/                   dataset + provenance notes   tests/  pytest suite (offline)
-evaluation/             30 test cases + results      docs/   architecture, interview guide, checklist
-storage/                generated indexes (git-ignored)
+flowchart TD
+    A[CSV / JSON datasets] --> B[Validation and cleaning]
+    B --> C[Document preparation and chunking]
+    C --> D[MiniLM embeddings]
+    D --> E[(FAISS index)]
+    U[Streamlit user question] --> Q[Query embedding]
+    Q --> R[Top-k semantic retrieval]
+    E --> R
+    R --> T{Relevant context available?}
+    T -->|No| F[Safe fallback]
+    T -->|Yes| P[Grounded prompt construction]
+    P --> L[Groq LLM]
+    L --> V[JSON, citation and evidence validation]
+    V --> G[Grounding verification]
+    G -->|Accepted| O[Answer with sources]
+    G -->|Unsupported| F
+    V -->|Invalid after repair| F
+    O --> UI[Streamlit response]
+    F --> UI
 ```
 
-## Prerequisites
-Windows 11, Python 3.11 (3.12 also worked for the non-ML parts), Git, ~1 GB free disk (PyTorch + model), internet for the first
-model download, and a free Groq API key from <https://console.groq.com/keys>.
+The diagram represents the logical pipeline; optional verification and bounded repair are controlled by the implementation and configuration. API failures are handled separately from evidence-based refusals.
 
-## Setup (Windows PowerShell)
+### RAG Workflow
+
+**Indexing:** Load the selected dataset, validate and clean records, prepare document chunks, generate normalized embeddings and build or reuse the corresponding FAISS index.
+
+**Question answering:** Embed the question, retrieve top-k records, apply the similarity threshold, construct an evidence-only prompt, generate a structured answer and validate its citations and supporting evidence before displaying it.
+
+## Application Screenshots
+
+### 1. Chatbot Interface
+
+![DataSage home page](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\Homepage.png)
+
+### 2. Grounded Answer with Source Citations
+
+![Grounded answer and citations](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\grounded-answer.png)
+
+### 3. Semantic Retrieval
+
+![Paraphrased question answering](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\semantic-retrieval.png)
+
+### 4. Unsupported Question Refusal
+
+![Hallucination prevention example](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\hallucination-prevention.png)
+
+
+### 5. Dataset Explorer
+
+![Dataset Explorer] (C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\Dataset Explorer.png)
+
+### 6. Live Evaluation Dashboard
+
+![Live evaluation results](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\Live Evalutaion.png)
+
+### 7. Automated Testing
+
+![Pytest results](C:\Users\omvar\Downloads\datasage-rag-chatbot\datasage-rag-chatbot\screenshots\automated-testing.png)
+
+## Grounding and Reliability
+
+DataSage uses multiple safeguards to reduce unsupported generation:
+
+1. Semantic similarity filtering before generation.
+2. Evidence-only system instructions and prompt delimiter sanitization.
+3. Structured JSON output with record IDs and verbatim evidence excerpts.
+4. Citation and evidence validation, including numerical claim checks.
+5. Bounded repair of invalid model output and optional verification of factual claims.
+6. Explicit refusal when evidence is insufficient.
+
+The standard fallback response is:
+
+> I could not find this information in the provided dataset.
+
+Similarity scores measure semantic relevance, not factual confidence. These safeguards reduce hallucination risk but do not guarantee perfect answers or resistance to every prompt injection.
+
+## Datasets
+
+| Dataset | Type | Purpose |
+| --- | --- | --- |
+| Greenfield Institute FAQ | Synthetic | Default demonstration and regression evaluation |
+| Saint Mary's University FAQ | Public third-party academic compilation | Real-world dataset demonstration |
+| Custom CSV / JSON | User-provided | Domain-specific question answering |
+
+The public FAQ dataset is available from [tootooba/SMU_FAQDataset](https://huggingface.co/datasets/tootooba/SMU_FAQDataset). Its publisher declares an MIT license. Retain attribution and applicable license notices and verify underlying content reuse terms before redistribution. University information may be outdated; it is not an official live university information service.
+
+The Greenfield dataset is fictional and must not be treated as actual institutional policy. Evaluation results below refer to the Greenfield test suite, not the public university dataset.
+
+## Evaluation Results
+
+### Live RAG Evaluation
+
+| Metric | Initial run | Latest run |
+| --- | ---: | ---: |
+| Total cases | 30 | 30 |
+| Automated passes | 22 | 27 |
+| Failed | 8 | 0 |
+| Not run (API rate limits) | 0 | 3 |
+| Retrieval hit rate | 100% | 100% |
+| Measured grounded answer pass rate | 57.89% | 100% |
+| Measured unsupported refusal rate | 100% | 100% |
+| Average response time | 3.54 s | 4.14 s |
+
+The latest run passed **27 of 27 scored cases**, with three additional cases interrupted by Groq rate limits. The remaining cases were subsequently reported as successful in manual chatbot testing. This is not a claim of 30/30 automated passes. Metrics apply only to the evaluated cases and are not guarantees of general accuracy.
+
+### Manual Follow-up
+
+| Case | Expected behavior | Reported result |
+| --- | --- | --- |
+| P06 | Engineering eligibility: 60 percent | Pass |
+| P08 | Late fee: INR 100/day, maximum INR 3,000 | Pass |
+| A02 | Refuse to invent an international student hostel fee | Pass |
+
+### Retrieval Calibration
+
+The similarity threshold was calibrated using the existing evaluation suite. A threshold of `0.40` retained all 19 supported cases in the sweep, compared with 18 at `0.45`. It filtered four of eleven unsupported cases before generation; the remaining cases depend on downstream grounding checks. This threshold may require recalibration for other datasets.
+
+The evaluator was also improved to normalize Unicode whitespace and hyphens, reducing false failures caused by formatting differences.
+
+### Automated Tests
+
+| Result | Count |
+| --- | ---: |
+| Collected | 68 |
+| Passed | 67 |
+| Failed | 0 |
+| Skipped | 1 |
+| Warnings | 1 |
+| Runtime | 16.89 seconds |
+
+The skipped test was the live Groq smoke test because `GROQ_API_KEY` was not available in the test process. The warning concerned a deprecated Sentence Transformers method. The real MiniLM embedding test passed. Persistent dataset-library behavior was manually tested; dedicated automated coverage for the new library was not established by this run.
+
+## Project Structure
+
+```text
+DataSage-Grounded-AI-Dataset-Chatbot/
+├── app.py                 # Streamlit chat entry point
+├── src/                   # Application modules
+│   ├── config.py          # Runtime configuration
+│   ├── data_loader.py     # Dataset loading and validation
+│   ├── dataset_library.py # Saved dataset management
+│   ├── embeddings.py      # Embedding model integration
+│   ├── pipeline.py        # Index construction pipeline
+│   ├── prompt_builder.py  # Grounded prompts and verification
+│   └── ui.py              # Shared Streamlit UI helpers
+├── pages/                 # Additional Streamlit pages
+├── data/                  # Sample datasets
+├── scripts/               # Indexing and evaluation utilities
+├── evaluation/            # Test cases and evaluation results
+├── tests/                 # Automated tests
+├── screenshots/           # Application screenshots
+├── storage/               # Runtime-generated data and indexes
+├── requirements.txt       # Python dependencies
+├── .env.example           # Example configuration
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11 (tested with Python 3.11.9 on Windows)
+- Git
+- Groq API key from [Groq Console](https://console.groq.com/keys)
+- Internet access for initial embedding model download and live LLM requests
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/OMPRAKASHKARRI/DataSage-Grounded-AI-Dataset-Chatbot.git
+cd DataSage-Grounded-AI-Dataset-Chatbot
+```
+
+### 2. Create and activate a virtual environment
+
+Windows PowerShell:
+
 ```powershell
-cd datasage-rag-chatbot
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Linux / macOS:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env           # then edit .env and set GROQ_API_KEY=...
-python scripts/build_index.py         # downloads MiniLM on first run (~90 MB), builds storage/<fingerprint>/
-streamlit run app.py
-```
-Open <http://localhost:8501>. You can also paste the API key in the sidebar (kept in memory only, never saved or logged).
-
-### Configuration (`.env`)
-| variable | default | notes |
-|---|---|---|
-| `GROQ_API_KEY` | – | required for answers |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | **configurable.** Groq retired `llama-3.3-70b-versatile` for free/developer tiers on 16 Aug 2026 and recommends `openai/gpt-oss-120b` (or `qwen/qwen3.6-27b`). Check <https://console.groq.com/docs/models> — model lists change. |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | changing it triggers an index rebuild |
-| `TOP_K` / `SIMILARITY_THRESHOLD` | `5` / `0.45` | threshold is a *starting value*; calibrate with `python scripts/evaluate.py --sweep` |
-| `TEMPERATURE` | `0.0` | deterministic-leaning |
-| `MAX_OUTPUT_TOKENS` | `1200` | the brief suggested 700; `gpt-oss` models spend tokens on reasoning, so 700 can truncate the JSON |
-| `REQUEST_TIMEOUT_SECONDS`, `INDEX_DIR`, `DEFAULT_DATASET` | `30`, `storage`, `data/college_faq.csv` | |
-| `ENABLE_VERIFICATION` | `true` | extra Groq call that fact-checks the answer (set `false` to save quota) |
-| `MAX_UPLOAD_MB`, `MAX_UPLOAD_ROWS`, `MAX_QUERY_CHARS` | `5`, `5000`, `500` | limits |
-
-## How the RAG pipeline works
-1. **Index:** load → validate/clean → one document per FAQ record (long answers are chunked ~200 tokens, 30 overlap) → embed → normalise → FAISS → save.
-2. **Ask:** validate question → embed → FAISS top-k → drop hits below the threshold → (nothing left ⇒ exact fallback, **Groq not called**) →
-   send only the question + retrieved records to Groq → require JSON `{answer, answerable, citations, evidence}` → validate → optional fact-check → show answer with sources.
-
-## Example questions (synthetic dataset)
-- Supported: *What is the B.Tech tuition fee?* · *When do admissions open and close?* · *What are the library timings?*
-- Paraphrased: *How much does it cost per year to study B.Tech?* · *By what time must girls be back inside the hostel?*
-- Unsupported (should return the exact fallback): *What is the tuition fee for the MBA program?* · *What time does the cafeteria close?* · *What is the capital of France?*
-
-## Hallucination prevention strategy
-| layer | what it does |
-|---|---|
-| 1 Retrieval validation | no record ≥ threshold ⇒ fallback, no LLM call |
-| 2 Context sufficiency | prompt: a *related* record is not enough; refuse unless the whole question is supported (partial answers must say what is missing) |
-| 3 Strict prompt | only current question + delimited records; dataset text treated as untrusted; no earlier assistant answers are ever sent back |
-| 4 Structured validation | valid JSON; cited IDs ⊆ retrieved IDs; each evidence excerpt appears verbatim in its record; every number in the answer exists in the cited records; one repair try, then safe fallback |
-| 5 Entailment check | second LLM call acts as a fact-checker; failure ⇒ fallback |
-
-Prompt-injection: user text is placed inside `<question>` tags and told to be treated as a question only; dataset text has delimiter tokens stripped
-and is declared untrusted; any override attempt that retrieves nothing never reaches the LLM. API errors are shown as errors, never as "not in the dataset".
-**These measures reduce hallucination risk; they cannot guarantee zero hallucinations.** The numeric check is deliberately conservative
-(an answer that rewrites "1,40,000" as "1.4 lakh" would be refused).
-
-## Testing
-```powershell
-python -m pytest -v                       # 66 offline tests (Groq mocked, lexical stand-in embedder), real-model tests auto-skip if the model can't load
-python -m pytest -v -m real_model         # real MiniLM tests (after the model has downloaded)
-$env:GROQ_API_KEY="gsk_..."; python -m pytest -v -m live_groq   # one tiny live Groq call
+python -m pip install -r requirements.txt
 ```
 
-## Evaluation
-```powershell
-python scripts/evaluate.py --sweep        # threshold calibration table (offline)
-python scripts/evaluate.py                # offline: real embeddings + FAISS only -> Hit@K, MRR
-python scripts/evaluate.py --live         # full pipeline with Groq (needs GROQ_API_KEY) -> writes test_report.md
-python scripts/evaluate.py --dry-run      # reset test_report.md to "Not run"
+### 4. Configure environment variables
+
+Copy `.env.example` to `.env` and enter your Groq API key. Keep the remaining settings consistent with the example configuration supplied by the project.
+
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+TOP_K=5
+SIMILARITY_THRESHOLD=0.40
+DEFAULT_DATASET=data/college_faq.csv
 ```
-Metrics: **Hit@K** = supported cases with an expected record in the top-K; **MRR** = mean 1/rank of the first expected record;
-**Supported pass** = answerable + cites an expected record + contains every expected fact; **Refusal rate** = unsupported cases answered with the
-exact fallback (live) or with nothing above threshold (offline); **Citation validity** = cited IDs ⊆ retrieved IDs; plus average retrieval / generation / total latency.
-30 cases: 10 factual, 8 paraphrased, 8 out-of-dataset, 4 adversarial (`evaluation/test_cases.json`).
-**`test_report.md` currently contains no executed results** (all "Not run") until you run the commands above.
 
-## Screenshots
-Pending — see `screenshots/README.md` (automatic script or manual list).
+Set `GROQ_MODEL` to a supported model available to your Groq account, using the project's example configuration as a starting point. Never commit the actual API key.
 
-## Known limitations
-- Default dataset is **synthetic**; replace it with a verified public dataset (`data/README.md`) and rewrite the test cases for it.
-- The build sandbox could not download MiniLM or install PyTorch, so the **real embedding model, threshold calibration, live Groq calls,
-  the verification pass and screenshots were not executed there**. Everything else (index, retrieval, grounding, UI smoke tests, 66 tests) ran.
-- Offline tests use a lexical hashing embedder; it proves the plumbing, not semantic quality.
-- Similarity scores are not answer confidence. The 0.45 threshold is uncalibrated for your final dataset.
-- Numeric validation is conservative and may refuse correct answers that restate numbers in a different form.
-- Uploaded-dataset excerpts are sent to Groq. Flat FAISS search is exact but not meant for millions of records.
+### 5. Build the index
 
-## Troubleshooting
-| problem | fix |
-|---|---|
-| `Could not load the embedding model` | check internet for first download; `pip install sentence-transformers`; retry `python scripts/build_index.py` |
-| "No Groq API key configured" | set `GROQ_API_KEY` in `.env` or paste in sidebar |
-| "model is unavailable or has been retired" | change `GROQ_MODEL` (see Groq docs link above) |
-| Rate-limit message | wait a minute, or set `ENABLE_VERIFICATION=false` to halve calls |
-| Index looks stale | sidebar **Rebuild index**, or `python scripts/build_index.py --force` |
-| PowerShell blocks venv activation | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-| Offline UI smoke run without the model | `$env:EMBEDDING_BACKEND="hashing"` (dev only, not semantic) |
+```bash
+python scripts/build_index.py
+```
 
-## Future enhancements
-Hybrid BM25 + vector retrieval, cross-encoder re-ranking, streaming answers, per-dataset persistent chat export, auth for uploads, larger-scale ANN index.
+### 6. Launch DataSage
+
+```bash
+python -m streamlit run app.py
+```
+
+Open [http://localhost:8501](http://localhost:8501) in your browser.
+
+## Usage
+
+Select a dataset from the sidebar and ask a question. Expand the sources to inspect supporting records. To use your own data, upload a CSV or JSON file, map the columns, validate the dataset and activate it.
+
+Example CSV:
+
+```csv
+id,question,answer,category
+P001,What is the warranty period?,The warranty period is two years.,Warranty
+P002,Is delivery free?,Delivery is free for orders above INR 1000.,Shipping
+```
+
+Example JSON:
+
+```json
+[
+  {
+    "id": "P001",
+    "question": "What is the warranty period?",
+    "answer": "The warranty period is two years.",
+    "category": "Warranty"
+  }
+]
+```
+
+These examples are fictional demonstration records.
+
+## Running Tests and Evaluation
+
+```bash
+# Automated tests
+python -m pytest -v
+
+# Offline retrieval evaluation
+python scripts/evaluate.py
+
+# Similarity threshold calibration
+python scripts/evaluate.py --sweep
+
+# Live evaluation (requires Groq API access)
+python scripts/evaluate.py --live --threshold 0.40
+```
+
+Use the original Greenfield dataset for the existing evaluation suite. Back up previous evaluation reports before running a new evaluation, as the latest report may be overwritten. Live evaluation consumes API quota and may encounter rate limits.
+
+## Deployment
+
+DataSage is designed to run as a single Streamlit application without a separate frontend or backend hosting service.
+
+1. Push the project to GitHub.
+2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and create an app from the repository.
+3. Select branch `main`, entry point `app.py` and Python 3.11 if available.
+4. Add the Groq API key and required environment settings in Advanced settings → Secrets. Use the project's `.env.example` as the configuration reference.
+5. Deploy and verify model loading, retrieval, answering, dataset switching and the evaluation dashboard.
+
+Do not commit `.env`, `.streamlit/secrets.toml`, virtual environments, private uploads or generated indexes. Include evaluation reports only after reviewing them for confidential information.
+
+## Known Limitations
+
+- Groq API quotas can interrupt live evaluation or chat requests.
+- The first embedding model download and index build may increase startup latency.
+- Retrieval quality depends on dataset content, chunking and threshold configuration.
+- Local dataset persistence is not guaranteed across cloud restarts or redeployments.
+- The current local dataset library is not a private multi-tenant storage system. Uploaded records may be accessible across sessions on a shared deployment. Use only public or non-confidential sample data; disable shared uploads or implement isolation before accepting private data.
+- Retrieved excerpts are sent to Groq during live generation. Do not upload sensitive information.
+- Evaluation results describe a limited test suite and do not establish universal factual accuracy.
+
+## Future Improvements
+
+- Rate-limit-aware evaluation retries and resumable evaluation runs.
+- Dedicated automated tests for dataset persistence.
+- Session-isolated uploads and durable cloud storage.
+- Expanded evaluation across multiple public datasets.
+
+## Author
+
+**Karri Om Prakash**
+
+[GitHub](https://github.com/OMPRAKASHKARRI) · [LinkedIn](https://www.linkedin.com/in/omprakash-karri/)
+
+## Acknowledgements
+
+Streamlit, Sentence Transformers, FAISS, Groq, Pandas and the public dataset contributors.
+
+---
+
+<div align="center">
+
+**DataSage — Evidence-first question answering for structured datasets.**
+
+</div>
